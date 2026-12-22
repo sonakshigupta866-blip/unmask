@@ -109,10 +109,10 @@
   const root = document.createElement('div');
   root.className = 'chatbot';
   root.innerHTML = `
-    <button type="button" class="cb-fab" aria-expanded="false" aria-controls="cb-panel"><span class="cb-fab-ico" aria-hidden="true">🤖</span><span class="cb-fab-txt"></span></button>
+    <button type="button" class="cb-fab" aria-expanded="false" aria-controls="cb-panel"><img class="cb-fab-ico" src="logo-icon.png" alt=""><span class="cb-fab-txt"></span></button>
     <section class="cb-panel" id="cb-panel" role="dialog" aria-modal="false" aria-labelledby="cb-title" hidden>
       <header class="cb-head">
-        <div class="cb-avatar" aria-hidden="true">🤖</div>
+        <img class="cb-avatar" src="logo-icon.png" alt="">
         <div><h2 id="cb-title"></h2><p class="cb-sub"></p></div>
         <button type="button" class="cb-x" data-cb="close">✕</button>
       </header>

@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unmask — Explainable AI Deception Detection</title>
   <meta name="description" content="Detect fake messages, impersonation accounts and manipulated images in English, Hindi and Hinglish — with an explanation for every verdict. Nothing is saved.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238ee1fd'/><stop offset='1' stop-color='%231e73ff'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='%230f1e3c'/><path d='M5 13c3-4.5 19-4.5 22 0-1 7-6.5 10-11 10S6 20 5 13z' fill='url(%23g)'/><circle cx='11.5' cy='14.5' r='2.2' fill='%230f1e3c'/><circle cx='20.5' cy='14.5' r='2.2' fill='%230f1e3c'/></svg>">
+  <link rel="icon" type="image/png" href="logo-icon.png">
+  <link rel="apple-touch-icon" href="logo-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/600.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
@@ -14,16 +15,32 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- ============ INTRO ANIMATION (skippable) ============ -->
+  <div id="intro" aria-label="Unmask intro animation">
+    <div class="intro-half left"></div><div class="intro-half right"></div>
+    <svg class="intro-circuits" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="intro-stage" aria-hidden="true">
+      <div class="intro-shield">
+        <div class="intro-ring"></div><div class="intro-ring r2"></div>
+        <img src="logo-icon.png" alt="">
+        <div class="intro-scan"></div>
+      </div>
+      <h2 class="intro-word"><span>U</span><span>N</span><span>M</span><span>A</span><span>S</span><span>K</span></h2>
+      <p class="intro-tagline">Fraud detection. Redefined.</p>
+      <div class="intro-bar"><i></i></div>
+      <p class="intro-status">&nbsp;</p>
+    </div>
+    <button type="button" class="intro-skip"><span class="intro-skip-txt">Skip intro</span> <span aria-hidden="true">⏭</span></button>
+    <p class="intro-hint" aria-hidden="true">or press Esc</p>
+  </div>
   <a class="skip" href="#main">Skip to content</a>
   <div class="shell">
     <!-- ============ SIDEBAR ============ -->
     <aside class="sidebar">
       <div class="brand">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ee1fd"/><stop offset="1" stop-color="#1e73ff"/></linearGradient></defs><path d="M3 12c4-5.5 22-5.5 26 0-1 8-8 12-13 12S4 20 3 12z" fill="url(#lg)"/><circle cx="10.5" cy="14" r="2.6" fill="#0f1e3c"/><circle cx="21.5" cy="14" r="2.6" fill="#0f1e3c"/></svg>
-        <div>
-          <h1>Unmask</h1>
-          <p class="tag" data-i18n="tagline"></p>
-        </div>
+        <h1 class="sr">Unmask — Fraud detection. Redefined.</h1>
+        <img class="logo-full" src="logo.png" width="338" height="208" alt="Unmask — Fraud detection. Redefined.">
+        <p class="tag" data-i18n="tagline"></p>
       </div>
 
       <nav class="nav" role="tablist" aria-orientation="vertical" aria-label="Sections">
@@ -132,6 +149,7 @@
     </main>
   </div>
 
+  <script src="intro.js"></script>
   <script src="config.js"></script>
   <script src="i18n.js"></script>
   <script src="engine.js"></script>

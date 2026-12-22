@@ -1,4 +1,6 @@
-# 🎭 Unmask — Explainable AI Deception Detection
+<p align="center"><img src="logo.png" width="340" alt="Unmask — Fraud detection. Redefined."></p>
+
+# Unmask — Explainable AI Deception Detection
 
 > **DOOMSDAY · Mischief Managed** — Detecting Deception · AI Trust & Verification
 > *Spot the scam before it spots you · धोखे को पहचानें, इससे पहले कि वह आपको पहचान ले*
@@ -32,6 +34,9 @@ Existing tools fall short in four ways:
 **Scoring:** `risk = 100 × (1 − Π(1 − wᵢ))`. Several weak clues add up, one strong clue dominates, and the score can never go above 100.
 
 ## 3. Features
+
+### 🎬 Intro animation
+A short animated intro (about 4.5 s) plays before the app opens: circuit traces draw toward the shield, a scanner sweeps it, the name types out, and the screen splits open like a mask being removed. It can be **skipped** with the button, a click, or Esc / Enter, and users who prefer reduced motion get a brief fade instead.
 
 ### 💬 Check a message
 - Highlights the exact words and links that raised the score, and **makes hidden characters visible**
@@ -118,6 +123,7 @@ flowchart LR
 | `forensics.js` | ELA + metadata image forensics |
 | `samples.js` | Red Team Lab inputs |
 | `app.js` | UI controller: language switch, privacy wipe, results |
+| `intro.js` | Skippable intro animation |
 | `chatbot.js` | Optional helper chatbot that routes users to the right section |
 | `config.js` | Optional cloud-AI URL (empty = fully private, browser-only mode) |
 | `spliced.jpg` · `original.jpg` | Demo images |
