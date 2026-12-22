@@ -66,6 +66,13 @@ An ELA heatmap with the **suspicious region boxed** and described in words, plus
 | Fake "cyber cell officer" / fake AWS recruiter | Profile impersonation | caught ✓ |
 | Real student profile | control | credible ✓ |
 
+### 🤖 Unmask Helper (optional chatbot)
+A floating helper the user can open or ignore. They describe their problem in **English, Hindi or Hinglish** ("mere paise kat gaye", "पुलिस का वीडियो कॉल आया", "is this photo edited?"). The helper detects the intent and replies with short guidance, **opens the right section**, and offers one-tap buttons.
+- **Emergency first:** lost money or shared an OTP → the 1930 / bank / cybercrime.gov.in steps, then the "If you've been scammed" guide opens and is highlighted
+- **Paste a message into the chat** and it checks it straight away, then opens the full analysis
+- Replies in Hindi automatically when the user writes in Hindi or Hinglish
+- Like the rest of the app, it runs in the browser: **the chat is never saved** and is erased by "Clear chat" or by closing the page
+
 ### 🛡️ Stay safe · ⚖️ Law & punishment · ℹ️ How it works
 - **Before it happens:** 10 rules that stop most Indian scams (OTP/UPI PIN, "there is no digital arrest", APK/AnyDesk, task jobs, checking before forwarding…)
 - **If you've been scammed:** a golden-hour checklist covering **1930**, **cybercrime.gov.in**, your bank, securing accounts, keeping evidence, **Sanchar Saathi → Chakshu**, an FIR, and avoiding "recovery" scams
@@ -111,6 +118,7 @@ flowchart LR
 | `forensics.js` | ELA + metadata image forensics |
 | `samples.js` | Red Team Lab inputs |
 | `app.js` | UI controller: language switch, privacy wipe, results |
+| `chatbot.js` | Optional helper chatbot that routes users to the right section |
 | `config.js` | Optional cloud-AI URL (empty = fully private, browser-only mode) |
 | `spliced.jpg` · `original.jpg` | Demo images |
 | `app.py` · `template.yaml` · `deploy.sh` | Optional AWS backend |

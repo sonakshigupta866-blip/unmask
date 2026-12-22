@@ -155,6 +155,7 @@
     if (currentFile) $('#img-drop-text').textContent = `${t('img.selected')}: ${currentFile.name} (${Math.round(currentFile.size / 1024)} KB)`;
     renderStatus();
     Object.keys(view).forEach(redraw);
+    document.dispatchEvent(new Event('unmask:lang'));
   }
   document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => {
     T.setLang(b.dataset.lang);
@@ -356,6 +357,19 @@
       catch { r.aiErr = true; }
       if (view.lab === draw) draw();
     }
+  };
+
+  // ---------- API for the helper chatbot ----------
+  window.UnmaskApp = {
+    goTo(tabId, selector) {
+      const tb = $('#' + tabId); if (!tb) return;
+      selectTab(tb, false);
+      if (selector) {
+        const el = $(selector, $('#' + tb.getAttribute('aria-controls')));
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+      }
+    },
+    checkText(text) { selectTab($('#tab-message'), false); $('#msg-text').value = text; runMessage(); },
   };
 
   // ---------- start ----------
