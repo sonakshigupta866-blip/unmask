@@ -94,8 +94,8 @@
   ];
 
   const images = [
-    { id: 'spliced', title: 'Spliced image', src: 'samples/spliced.jpg', technique: 'A patch pasted in with a different compression history + editor metadata' },
-    { id: 'original', title: 'Untouched image (control)', src: 'samples/original.jpg', technique: 'Single-pass compression, camera metadata present' },
+    { id: 'spliced', title: 'Spliced image', src: 'spliced.jpg', technique: 'A patch pasted in with a different compression history + editor metadata' },
+    { id: 'original', title: 'Untouched image (control)', src: 'original.jpg', technique: 'Single-pass compression, camera metadata present' },
   ];
 
   const api = { messages, identities, images };
