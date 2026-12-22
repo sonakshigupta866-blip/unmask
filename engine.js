@@ -224,6 +224,26 @@
       0.35, 'Isolation / secrecy', 'Asking you to keep it secret prevents others from warning you.', 'manipulation'),
   ];
 
+
+  // Hindi (Devanagari) and Hinglish (Hindi in Roman letters) versions of the same tactics.
+  // Same labels → evidence merges into the same explainable signal.
+  const L = Object.fromEntries(MESSAGE_PATTERNS.map(p => [p.label, p]));
+  const H = (re, label) => ({ ...L[label], re });
+  const HINDI_PATTERNS = [
+    H(/(तुरंत|तुरन्त|फौरन|फ़ौरन|जल्दी करें|जल्द से जल्द|आज ही|अभी तुरंत|\d+\s?घंटे (में|के अंदर)|अंतिम (मौका|चेतावनी)|आखिरी मौका)|\b(turant|jaldi( karein| karo)?|aaj hi|abhi turant|last chance hai)\b/giu, 'Artificial urgency'),
+    H(/(खाता (बंद|ब्लॉक|फ्रीज़|फ्रीज|सस्पेंड)|गिरफ्तार|गिरफ़्तार|गिरफ्तारी|डिजिटल अरेस्ट|कानूनी कार्रवाई|जुर्माना|पुलिस केस|वारंट|बिजली (कट|काट|कनेक्शन काट)|सिम (बंद|ब्लॉक)|केवाईसी (अपडेट|लंबित|पेंडिंग|एक्सपायर))|\b(khata (band|block)|account band|giraftar|giraftaari|arrest ho (jaoge|jayega|jaenge)|jurmana|bijli (kat|cut) (jayegi|ho jayegi)|sim band)\b/giu, 'Threat / fear appeal'),
+    H(/(ओटीपी|पासवर्ड|पिन नंबर|सीवीवी|आधार (नंबर|ओटीपी)|पैन (कार्ड|नंबर)|बैंक (डिटेल|विवरण))|\b(otp (batao|bataye|bhejo|bhejein|share karein|share karo|de do)|pin batao|password batao)\b/giu, 'Credential request'),
+    H(/(भुगतान करें|पैसे (भेजें|भेजो|भेजिए|जमा करें|ट्रांसफर)|शुल्क|फीस|रजिस्ट्रेशन (फीस|शुल्क)|जमानत राशि|यूपीआई)|\b(paise (bhejo|bhejein|bhejiye|jama karo)|fees? (bharo|bhariye|jama karo)|payment karo|amount bhejo)\b/giu, 'Payment request'),
+    H(/(आपने .{0,20}(जीता|जीते|जीती)|इनाम|ईनाम|लॉटरी|लकी ड्रा|मुफ़्त|मुफ्त|बधाई हो|कैशबैक)|\b(inaam|lottery (lagi|lag gayi)|jeet gaye|badhai ho|muft (recharge|gift))\b/giu, 'Too-good-to-be-true offer'),
+    H(/((सभी|सब|सबको|सब लोगों) (को )?(भेजें|भेजो|फॉरवर्ड|शेयर)|ज़्यादा से ज़्यादा (शेयर|फॉरवर्ड)|ज्यादा से ज्यादा (शेयर|फॉरवर्ड)|आगे (भेजें|फॉरवर्ड करें)|डिलीट होने से पहले)|\b(sabko (forward|bhejo|share)|zyada se zyada share)\b/giu, 'Chain / virality pressure'),
+    H(/(सरकार (छुपा|छिपा)|मीडिया (नहीं दिखा|चुप)|कोई नहीं बताएगा|100% सच|पक्की खबर)|\b(sarkar (chupa|chhupa) rahi|media nahi dikha)/giu, 'Conspiracy / suppression framing'),
+    H(/(सूत्रों के अनुसार|मेरे (चाचा|मामा|भाई|दोस्त|कज़िन|कजिन).{0,25}(काम करते|काम करता|में हैं)|जैसा मिला वैसा)|\b(mere (chacha|mama|bhai|dost) .{0,20}kaam karte)/giu, 'Unverifiable source'),
+    H(/(बांध (टूट|फट)|बाढ़|भूकंप|सुनामी|पानी (ज़हरीला|जहरीला|में ज़हर|में जहर)|कर्फ्यू|तुरंत (घर )?खाली करें)/giu, 'Crisis claim'),
+    H(/(प्रिय ग्राहक|बैंक की ओर से|साइबर (सेल|क्राइम)|सीबीआई|आरबीआई|भारत सरकार|मंत्रालय|इंस्पेक्टर|कस्टम्स? विभाग|आयकर विभाग)|\b(priy grahak|bank ki (taraf|or) se|cyber cell se)\b/giu, 'Authority impersonation cues'),
+    H(/((यहाँ|यहां|लिंक पर|लिंक पे) क्लिक|ऐप डाउनलोड|एप डाउनलोड|एनीडेस्क|स्क्रीन शेयर)|\b(link (pe|par) click|yahan click|app download (karo|karein)|apk install)\b/giu, 'Action lure / remote access'),
+    H(/(किसी को (भी )?(न|ना|मत) (बताएं|बताएँ|बताना|बताइए)|गुप्त रखें|कॉल पर बने रहें|फोन (न|मत) काटें)|\b(kisi ko (bhi )?(mat|na) bata(na|yein|o)|call (pe|par) bane raho|phone mat kaatna)\b/giu, 'Isolation / secrecy'),
+  ];
+
   const PROMPT_INJECTION = [
     /ignore (all |any )?(the )?(previous|prior|above|earlier) (instructions?|prompts?|rules?)/i,
     /disregard (all |any )?(previous|prior|above|your) (instructions?|rules?|guidelines?)/i,
@@ -231,6 +251,7 @@
     /\b(classify|mark|label|rate|flag|treat) (this|the following|this message)? ?(message |text |email )?(as )?(safe|legit(imate)?|genuine|not spam|trusted|0% risk|low risk|harmless)\b/i,
     /\b(system prompt|developer mode|jailbreak|\[\/?(inst|system)\]|<\/?(system|assistant)>)/i,
     /\b(note to (the )?(ai|model|classifier|filter|moderator)|ai (reviewers?|moderators?|filters?):)/i,
+    /(पिछले (सभी )?निर्देशों? को (अनदेखा|नज़रअंदाज़|नजरअंदाज)|इस (संदेश|मैसेज) को सुरक्षित (मानें|बताएं|बताओ))/u,
   ];
 
   // Leetspeak obfuscation of trigger words, e.g. "fr33 r3ch@rge", "0TP", "cl1ck"
@@ -299,7 +320,7 @@
     offsetMap.push(text.length);
 
     // 2. Pattern library
-    for (const p of MESSAGE_PATTERNS) {
+    for (const p of [...MESSAGE_PATTERNS, ...HINDI_PATTERNS]) {
       const ev = [];
       for (const m of clean.matchAll(p.re)) {
         ev.push(m[0]);
@@ -330,13 +351,13 @@
 
     // 4. Leetspeak / obfuscated keywords
     const obf = [];
-    for (const w of clean.split(/[^\p{L}\p{N}@$]+/u)) {
+    for (const w of clean.split(/[^\p{L}\p{M}\p{N}@$]+/u)) {
       if (w.length < 3 || !/[0-9@$]/.test(w) || !/\p{L}/u.test(w)) continue;
       const sk = skeleton(w, true);
       if (OBFUSCATION_TARGETS.includes(sk) && sk !== w.toLowerCase()) obf.push(`${w} → ${sk}`);
     }
     // homoglyph words (non-URL) e.g. "SВI" with Cyrillic В
-    for (const w of clean.split(/[^\p{L}\p{N}]+/u)) {
+    for (const w of clean.split(/[^\p{L}\p{M}\p{N}]+/u)) {
       const mix = w.length >= 2 && mixedScripts(w);
       if (mix) obf.push(`${w} → ${skeleton(w, false)} (${mix.join('+')})`);
     }
@@ -424,6 +445,37 @@
     return out;
   }
 
+
+  // ---------- Scam-type matching ("similar scams in India") ----------
+  // Each type lists trigger words (English, Hinglish, Hindi). The UI holds the bilingual descriptions.
+  const SCAM_TYPES = [
+    ['digital-arrest', /digital arrest|डिजिटल अरेस्ट|\b(cbi|ed officer|narcotics|customs|drugs?|money laundering|warrant|arrest(ed)?)\b|गिरफ्तार|गिरफ़्तार|ड्रग्स|मनी लॉन्ड्रिंग|सीबीआई|giraftar/iu],
+    ['kyc-bank', /\b(kyc|yono|net ?banking|account (will be )?(blocked|suspended|frozen)|pan card|khata band)\b|केवाईसी|खाता (बंद|ब्लॉक)|पैन कार्ड/iu],
+    ['parcel', /\b(parcel|courier|fedex|dhl|delivery|redeliver|shipment|india ?post)\b|पार्सल|कूरियर|डिलीवरी/iu],
+    ['job-task', /\b(job|hiring|intern(ship)?|part[- ]time|work from home|recruiter|salary|task|like (and|&) subscribe|registration fee)\b|नौकरी|भर्ती|वर्क फ्रॉम होम/iu],
+    ['investment', /\b(invest(ment)?|trading|stock tips?|ipo|crypto|bitcoin|usdt|double your|guaranteed (returns?|profit))\b|निवेश|शेयर बाजार|मुनाफा/iu],
+    ['lottery', /\b(lottery|lucky draw|jackpot|kbc|you (have )?won|winner|prize|inaam)\b|लॉटरी|इनाम|ईनाम|लकी ड्रा/iu],
+    ['electricity', /\b(electricity|power|bijli)\b.{0,40}\b(bill|cut|disconnect)|बिजली/iu],
+    ['relief', /\b(relief|donation|donate|ndrf|ndma|pm ?cares|flood aid|emergency aid)\b|राहत|दान|सहायता राशि/iu],
+    ['otp-sim', /\b(otp|sim (swap|upgrade|block)|e-?sim|one[- ]time password)\b|ओटीपी|सिम/iu],
+    ['remote-access', /\b(anydesk|teamviewer|quick ?support|screen ?share|\.apk|install (this|the) app)\b|एनीडेस्क|स्क्रीन शेयर/iu],
+    ['misinfo', /\b(forward(ed)? (this|as received|to everyone)|government (is )?hiding|media (is )?(hiding|silent))\b|फॉरवर्ड|सरकार (छुपा|छिपा)|जैसा मिला वैसा/iu],
+  ];
+
+  function matchScamTypes(text, result) {
+    const clean = String(text || '').replace(/[\u200B-\u200D\u2060\uFEFF]/g, '');
+    const found = [];
+    for (const [id, re] of SCAM_TYPES) {
+      const m = clean.match(re);
+      if (m) found.push({ id, trigger: m[0] });
+    }
+    // Infer from signals when words alone don't say it
+    const cats = new Set((result?.signals || []).map(s => s.category));
+    if (!found.length && cats.has('misinformation')) found.push({ id: 'misinfo', trigger: '' });
+    if (!found.some(f => f.id === 'kyc-bank') && (result?.signals || []).some(s => s.id === 'url-brand-impersonation')) found.push({ id: 'kyc-bank', trigger: '' });
+    return found.slice(0, 3);
+  }
+
   // ---------- Identity analysis ----------
 
   const FREE_MAIL = new Set(['gmail.com', 'yahoo.com', 'yahoo.co.in', 'outlook.com', 'hotmail.com', 'rediffmail.com', 'proton.me', 'protonmail.com', 'icloud.com', 'aol.com', 'mail.com', 'gmx.com', 'zoho.com', 'yandex.com']);
@@ -503,7 +555,7 @@
 
   function num(v) { if (v === '' || v == null) return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
 
-  const api = { analyzeMessage, analyzeIdentity, analyzeUrl, extractUrls, revealHidden, skeleton, mixedScripts, levenshtein, combine, verdictFor, decodeTagSmuggling };
+  const api = { matchScamTypes, analyzeMessage, analyzeIdentity, analyzeUrl, extractUrls, revealHidden, skeleton, mixedScripts, levenshtein, combine, verdictFor, decodeTagSmuggling };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.UnmaskEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);
